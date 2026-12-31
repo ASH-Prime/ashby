@@ -19,14 +19,14 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("Ashby")]
 [assembly: AssemblyDescription("Ashby")]
 [assembly: AssemblyProduct("Ashby")]
-[assembly: AssemblyFileVersion("1.0.1.0")]
-[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.2.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
 
 namespace AshbyApp
 {
     internal static class Program
     {
-        internal const string AppVersion = "V1.0.1";
+        internal const string AppVersion = "V1.0.2";
         internal static volatile string UiLanguage = "zh";
         internal static string T(string zh, string en) { return UiLanguage == "en" ? en : zh; }
         internal const string GitHubRepositoryUrl = "https://github.com/ASH-Prime/ashby";

@@ -1,7 +1,7 @@
 {
-  "version": "1.0.1",
-  "notes": "版本 1.0.1\n1. 修复设置页布局与交互问题\n2. 云端清单与程序更新优先使用国内镜像，失败时自动回退 GitHub 原站",
-  "page": "https://github.com/ASH-Prime/ashby/releases/tag/v1.0.1",
-  "download": "https://github.com/ASH-Prime/ashby/releases/download/v1.0.1/Ashby.exe",
+  "version": "1.0.2",
+  "notes": "Update",
+  "page": "https://github.com/ASH-Prime/ashby/releases/tag/v1.0.2",
+  "download": "https://github.com/ASH-Prime/ashby/releases/download/v1.0.2/Ashby.exe",
   "assetName": "Ashby.exe"
 }

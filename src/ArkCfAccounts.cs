@@ -480,7 +480,6 @@ namespace AshbyApp
                     a.sources = ParseSourceArray(srcRaw, out serr);
                     if (a.sources.Count > 0) accounts.Add(a);
                 }
-                if (accounts.Count == 0) { error = "\u6e05\u5355\u91cc\u6ca1\u6709\u6709\u6548\u8d26\u53f7\u6765\u6e90"; return null; }
                 return accounts;
             }
             catch (Exception ex) { error = "\u6e05\u5355\u89e3\u6790\u5931\u8d25\uff1a" + ex.Message; return null; }
@@ -1284,12 +1283,6 @@ namespace AshbyApp
                     return SnapshotLocked(st, cache, local);
                 }
                 Dictionary<string, CfCloudToken> bySub = new Dictionary<string, CfCloudToken>();
-                if (cache.items != null)
-                    for (int i = 0; i < cache.items.Count; i++)
-                    {
-                        CfCloudToken old = cache.items[i];
-                        if (old != null && !string.IsNullOrEmpty(old.sub) && !string.IsNullOrEmpty(old.token)) bySub[old.sub] = old;
-                    }
                 int fetched = 0, failed = 0;
                 for (int i = 0; i < accounts.Count; i++)
                 {
