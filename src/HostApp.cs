@@ -19,14 +19,14 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("Ashby")]
 [assembly: AssemblyDescription("Ashby")]
 [assembly: AssemblyProduct("Ashby")]
-[assembly: AssemblyFileVersion("1.0.2.0")]
-[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyFileVersion("1.0.3.0")]
+[assembly: AssemblyVersion("1.0.3.0")]
 
 namespace AshbyApp
 {
     internal static class Program
     {
-        internal const string AppVersion = "V1.0.2";
+        internal const string AppVersion = "V1.0.3";
         internal static volatile string UiLanguage = "zh";
         internal static string T(string zh, string en) { return UiLanguage == "en" ? en : zh; }
         internal const string GitHubRepositoryUrl = "https://github.com/ASH-Prime/ashby";
@@ -243,6 +243,11 @@ namespace AshbyApp
         [STAThread]
         private static void Main(string[] args)
         {
+            if (args != null && args.Length >= 3 && string.Equals(args[0], "--cleanup-wait", StringComparison.OrdinalIgnoreCase))
+            {
+                RunCleanupWatch(args[1], args[2]);
+                return;
+            }
             AppDomain.CurrentDomain.AssemblyResolve += OnAssemblyResolve;
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -268,6 +273,47 @@ namespace AshbyApp
             {
                 try { AppLog.Error(ex.ToString()); } catch { }
                 MessageBox.Show(Program.T("\u7a0b\u5e8f\u53d1\u751f\u9519\u8bef\uff1a", "Application error: ") + ex.Message, "Ashby", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private static void RunCleanupWatch(string pidText, string win64)
+        {
+            int pid = 0;
+            if (!int.TryParse(pidText, out pid) || pid <= 0 || string.IsNullOrEmpty(win64)) return;
+            try
+            {
+                using (Process p = Process.GetProcessById(pid))
+                {
+                    if (!p.HasExited) p.WaitForExit();
+                }
+            }
+            catch { }
+            Thread.Sleep(300);
+            string[] names = new string[] { "cf-proxy-status.json", "cf-account-switch.json", "cf-account-switch.log", "cf_account_switch.dll" };
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                bool gameRunning = false;
+                try
+                {
+                    Process[] ps = Process.GetProcessesByName("ArkAscended");
+                    gameRunning = ps.Length > 0;
+                    for (int i = 0; i < ps.Length; i++) { try { ps[i].Dispose(); } catch { } }
+                }
+                catch { }
+                if (gameRunning) return;
+                bool left = false;
+                foreach (string name in names)
+                {
+                    string path = Path.Combine(win64, name);
+                    try
+                    {
+                        if (File.Exists(path)) File.Delete(path);
+                        if (File.Exists(path)) left = true;
+                    }
+                    catch { left = true; }
+                }
+                if (!left) return;
+                Thread.Sleep(250);
             }
         }
 

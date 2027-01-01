@@ -1502,6 +1502,23 @@ namespace AshbyApp
 #endif
         }
 
+        private static void StartCleanupWatcher(int pid, string win64)
+        {
+            if (pid <= 0 || string.IsNullOrEmpty(win64)) return;
+            try
+            {
+                string self = Process.GetCurrentProcess().MainModule.FileName;
+                ProcessStartInfo psi = new ProcessStartInfo();
+                psi.FileName = self;
+                psi.Arguments = "--cleanup-wait " + pid + " \"" + win64 + "\"";
+                psi.UseShellExecute = false;
+                psi.CreateNoWindow = true;
+                psi.WindowStyle = ProcessWindowStyle.Hidden;
+                Process.Start(psi);
+            }
+            catch { }
+        }
+
         internal static InjectResult LaunchShared(string exePath, string win64)
         {
             if (IsGameRunning())
@@ -1538,6 +1555,7 @@ namespace AshbyApp
                 }
                 sharedSessionActive = true;
                 int pid = ir.Pid;
+                StartCleanupWatcher(pid, win64);
                 Thread monitor = new Thread(delegate()
                 {
                     try
@@ -1605,6 +1623,7 @@ namespace AshbyApp
                 }
                 sharedSessionActive = true;
                 int pid = ir.Pid;
+                StartCleanupWatcher(pid, win64);
                 Thread monitor = new Thread(delegate()
                 {
                     try
