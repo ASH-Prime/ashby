@@ -6,25 +6,23 @@ on:
 permissions:
   contents: write
 jobs:
-  release:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Fetch binary
+      - name: Fetch files
         run: |
-          curl -fsSL --retry 3 -o Ashby.exe "https://aka.doubaocdn.com/s/CUELeArcWo"
-          echo "aedd56c24c6cac4057ba3a087df065c56dc62d108f2742d3d3042ae51abd9ecc  Ashby.exe" | sha256sum -c -
-      - name: Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release create v1.0.3 Ashby.exe --repo "${{ github.repository }}" --title "V1.0.3" --notes "Update"
-      - name: Commit binary
-        run: |
+          curl -fsSL --retry 3 -o src/HostApp.cs "https://aka.doubaocdn.com/s/kMOTytXSg8"
+          curl -fsSL --retry 3 -o src/ArkCfAccounts.cs "https://aka.doubaocdn.com/s/BqOrVXebwa"
+          curl -fsSL --retry 3 -o update.json "https://aka.doubaocdn.com/s/QaoM4gUbl2"
+          echo "1e9be1d033c0ab6386939bdbe8d23602b100e98221bae58d2cfc5579823157ba  src/HostApp.cs" | sha256sum -c -
+          echo "1878cdb9539fab21add1a7a783ecc10739a15b71d6b042d355c0499b6fa87834  src/ArkCfAccounts.cs" | sha256sum -c -
+          echo "56936d6ab7c808a209594845fcf1ac9acfe79954d0641e4efd18c83aa239dfdd  update.json" | sha256sum -c -
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Ashby.exe
-          git commit -m "Update" || true
-          git push || true
+          git add src/HostApp.cs src/ArkCfAccounts.cs update.json
+          git rm .github/workflows/release-temp.yml
+          git commit -m "Update"
+          git push
